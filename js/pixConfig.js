@@ -13,14 +13,14 @@ window.PixConfig = {
   // Sua chave Pix: aleatória, CPF, CNPJ, e-mail ou telefone (formato
   // internacional, ex: +5511999999999). Copie exatamente como está
   // cadastrada no seu banco.
-  chave: '+5543984283192',
+  chave: 'SUA_CHAVE_PIX_AQUI',
 
   // Nome do titular/beneficiário, exatamente como deve aparecer no app do
   // banco do cliente ao escanear o código. Máximo 25 caracteres. Acentos
   // são removidos automaticamente, mas prefira já digitar sem eles.
-  nomeBeneficiario: 'WESLEI DE CAMPOS JUNIOR',
+  nomeBeneficiario: 'BRINCAR DE DESEJO',
 
   // Cidade do beneficiário (a cidade da sua conta bancária). Máximo 15
   // caracteres, sem acento.
-  cidadeBeneficiario: 'ARAPONGAS'
+  cidadeBeneficiario: 'SAO PAULO'
 };

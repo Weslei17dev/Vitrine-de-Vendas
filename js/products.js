@@ -46,10 +46,13 @@
   }
 
   function productCardHtml(product) {
+    const imageHtml = product.image
+      ? `<img class="product-card__photo" src="${product.image}" alt="${Utils.escapeHtml(product.name)}">`
+      : `<span style="font-size:2.6rem">${product.icon || '🛍️'}</span>`;
     return `
       <article class="product-card" data-id="${product.id}">
         <div class="product-card__image" style="background:${product.color}22;">
-          <span style="font-size:2.6rem">${product.icon || '🛍️'}</span>
+          ${imageHtml}
           <span class="product-card__category">${Utils.escapeHtml(product.category)}</span>
         </div>
         <div class="product-card__body">
@@ -69,11 +72,14 @@
   // Faixa "Produtos em Destaque" (reaproveita os mesmos dados do catálogo)
   // --------------------------------------------------------------------------
   function featuredCardHtml(product) {
+    const imageHtml = product.image
+      ? `<img class="product-card__photo" src="${product.image}" alt="${Utils.escapeHtml(product.name)}">`
+      : `<span style="font-size:2.4rem">${product.icon || '🛍️'}</span>`;
     return `
       <article class="featured-card" data-id="${product.id}">
         <span class="featured-card__badge"><i class="fa-solid fa-fire"></i> Mais Vendido</span>
         <div class="featured-card__image" style="background:${product.color}22;">
-          <span style="font-size:2.4rem">${product.icon || '🛍️'}</span>
+          ${imageHtml}
         </div>
         <div class="featured-card__body">
           <span class="featured-card__category">${Utils.escapeHtml(product.category)}</span>

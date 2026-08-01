@@ -105,7 +105,10 @@
     updateNavActiveState(view);
     window.scrollTo({ top: 0 });
 
-    if (view === 'store') global.ProductsModule.loadAndRender();
+    if (view === 'store') {
+      global.ProductsModule.loadAndRender();
+      if (global.SiteContentModule) global.SiteContentModule.render();
+    }
     if (view === 'customer-orders') {
       global.CustomerAreaModule.refresh();
       global.CustomerAreaModule.startPolling();
@@ -140,6 +143,10 @@
     // Restaura sessão ("permanecer autenticado") antes de iniciar os módulos,
     // para que carrinho/área do cliente já carreguem os dados corretos.
     state.currentUser = DataService.Auth.getSession();
+
+    // Aplica o tema e o conteúdo personalizado desde já, independente de qual
+    // tela é exibida primeiro (login, loja ou painel admin).
+    if (global.SiteContentModule) global.SiteContentModule.render();
 
     global.AuthModule.init();
     global.ProductsModule.init();

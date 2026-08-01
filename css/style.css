@@ -26,11 +26,11 @@
 
   --color-primary: #FF3D82;
   --color-primary-dark: #C81760;
-  --color-primary-bg: rgba(255, 61, 130, 0.16);
+  --color-primary-bg: color-mix(in srgb, var(--color-primary) 16%, transparent);
 
   --color-accent: #FF3B4E;
   --color-accent-dark: #C4172A;
-  --color-accent-bg: rgba(255, 59, 78, 0.16);
+  --color-accent-bg: color-mix(in srgb, var(--color-accent) 16%, transparent);
 
   --color-success: #2ECC8F;
   --color-success-bg: rgba(46, 204, 143, 0.16);
@@ -49,7 +49,7 @@
   --color-border: rgba(255, 255, 255, 0.12);
 
   --color-dark: #0B0509;
-  --color-dark-soft: #1B0F15;
+  --color-dark-soft: color-mix(in srgb, var(--color-dark) 78%, white);
 
   --font-display: 'Playfair Display', 'Space Grotesk', 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -224,7 +224,7 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
 }
 .auth-panel::after {
   content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 59, 78, 0.35), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 70%);
   right: -140px; bottom: -160px;
 }
 .auth-panel__content { position: relative; z-index: 1; max-width: 440px; }
@@ -276,7 +276,7 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
 .store-hero-banner__decor {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(circle, rgba(255, 59, 78, 0.38), transparent 60%) top right / 55% 140% no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--color-accent) 38%, transparent), transparent 60%) top right / 55% 140% no-repeat,
     radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 65%) bottom left / 45% 120% no-repeat;
 }
 .store-hero-banner__inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; text-align: center; }
@@ -307,7 +307,7 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
 }
 .flash-sale-banner::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle, rgba(255, 61, 130, 0.45), transparent 60%); pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 45%, transparent), transparent 60%); pointer-events: none;
 }
 .flash-sale-banner__info { position: relative; z-index: 1; max-width: 420px; }
 .flash-sale-banner__tag {
@@ -403,7 +403,7 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
   background: var(--color-accent); color: #fff; font-size: 0.66rem; font-weight: 800;
   padding: 4px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.02em;
 }
-.featured-card__image { height: 120px; display: flex; align-items: center; justify-content: center; }
+.featured-card__image { height: 120px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .featured-card__body { padding: 14px 14px 16px; }
 .featured-card__category { font-size: 0.68rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
 .featured-card__body h3 { font-size: 0.92rem; margin: 4px 0 10px; }
@@ -529,8 +529,9 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
 }
 .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .product-card__image {
-  height: 140px; display: flex; align-items: center; justify-content: center; position: relative;
+  height: 140px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
 }
+.product-card__photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .product-card__category {
   position: absolute; top: 10px; left: 10px; background: var(--color-surface); padding: 3px 10px; border-radius: 999px;
   font-size: 0.68rem; font-weight: 700; color: var(--color-text-muted);
@@ -726,10 +727,64 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
 
 .table-actions { white-space: nowrap; }
 .product-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; font-size: 1.1rem; }
+.product-icon-badge--photo { object-fit: cover; }
 
 .status-pill { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 .status-pill--on { background: var(--color-success-bg); color: var(--color-success); }
 .status-pill--off { background: var(--color-danger-bg); color: var(--color-danger); }
+
+/* ---------------------------------------------------------------------------
+   10b. PERSONALIZAR (banners, quem somos, destaque, FAQ, rodapé)
+---------------------------------------------------------------------------- */
+.personalize-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: var(--color-primary-bg); border: 1px solid var(--color-primary); border-radius: var(--radius-md);
+  padding: 14px 18px; margin-bottom: 22px;
+}
+.personalize-header p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.85rem; color: var(--color-text); }
+.personalize-header p i { color: var(--color-primary); }
+.personalize-header__actions { display: flex; gap: 10px; flex-shrink: 0; }
+.personalize-footer-actions { display: flex; justify-content: flex-end; margin-top: -6px; margin-bottom: 40px; }
+
+.image-upload { display: flex; align-items: center; gap: 14px; }
+.image-upload--row { flex-shrink: 0; }
+.image-upload__preview {
+  width: 84px; height: 64px; border-radius: var(--radius-sm); background: var(--color-bg);
+  border: 1.5px dashed var(--color-border); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0; color: var(--color-text-muted); font-size: 1.3rem;
+}
+.image-upload__preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-upload__actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.image-upload__btn { position: relative; cursor: pointer; }
+.image-upload__input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+.repeatable-list { display: flex; flex-direction: column; gap: 12px; }
+.repeatable-list__empty { color: var(--color-text-muted); font-size: 0.85rem; padding: 10px 2px; }
+.repeatable-row {
+  display: flex; align-items: center; gap: 14px; background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.repeatable-row--faq { align-items: flex-start; }
+.repeatable-row__preview { width: 64px; height: 48px; }
+.repeatable-row__fields { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.repeatable-row__fields input,
+.repeatable-row__fields textarea {
+  width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); font-size: 0.85rem; resize: vertical;
+}
+.repeatable-row__fields input:focus,
+.repeatable-row__fields textarea:focus { outline: none; border-color: var(--color-primary); }
+
+.theme-hint { font-size: 0.82rem; color: var(--color-text-muted); margin: -8px 0 16px; }
+.theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.theme-field { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 12px; }
+.theme-field label { font-size: 0.8rem; font-weight: 600; color: var(--color-text); }
+.theme-field input[type="color"] {
+  width: 36px; height: 32px; border: none; border-radius: 6px; padding: 0; background: none; cursor: pointer; flex-shrink: 0;
+}
+.theme-field input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.theme-field input[type="color"]::-webkit-color-swatch { border: 1.5px solid var(--color-border); border-radius: 6px; }
 
 /* ---------------------------------------------------------------------------
    11. TOASTS
@@ -773,6 +828,7 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
   .product-spotlight__content { padding: 8px 28px 28px; }
   .order-process__step { min-width: 45%; margin-bottom: 24px; }
   .order-process__step::before { display: none; }
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -816,6 +872,12 @@ input, textarea, select { font-family: inherit; font-size: 0.95rem; }
   .product-spotlight__content { padding: 4px 20px 24px; }
   .product-spotlight__content h2 { font-size: 1.3rem; }
   .order-process__step { min-width: 100%; }
+  .personalize-header { flex-direction: column; align-items: stretch; }
+  .personalize-header__actions { justify-content: stretch; }
+  .personalize-header__actions .btn { flex: 1; }
+  .repeatable-row { flex-direction: column; align-items: stretch; }
+  .repeatable-row .btn-icon { align-self: flex-end; }
+  .theme-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

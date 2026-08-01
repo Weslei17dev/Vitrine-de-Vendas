@@ -117,9 +117,13 @@ que precisa mudar.
 - Cadastro de cliente (nome, CPF opcional, telefone, e-mail, senha, endereço, cidade, estado, CEP)
 - Sessão persistente ("permanecer autenticado")
 - Carrinho com quantidade, remoção, subtotal, total e limpar
-- Checkout com revisão de dados + geração de pedido + QR Code PIX + "Já realizei o pagamento"
+- Checkout com revisão de dados + geração de pedido + QR Code PIX real + "Já realizei o pagamento"
 - Área do cliente com histórico, resumo e status atualizado automaticamente (polling)
-- Painel administrativo: dashboard, clientes, pedidos (com alteração de status) e produtos (CRUD completo)
+- Painel administrativo: dashboard, clientes, pedidos (com alteração de status) e produtos (CRUD completo, com foto)
+- **Aba "Personalizar"**: defina o tema de cores (fundo, cards, cor principal, cor de
+  destaque, texto etc.) e edite banner principal, carrossel de banners, oferta relâmpago,
+  quem somos, destaque de produto, FAQ e rodapé — tudo sem mexer em código, com upload de
+  imagem e mudanças aparecendo na loja assim que ela for exibida de novo
 - Notificação de novo pedido (toast + destaque visual + som) no painel admin
 - Estrutura de loja completa: barra de contato, faixa de benefícios, banner principal,
   selos de confiança, oferta relâmpago com contador regressivo e rodapé institucional

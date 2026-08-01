@@ -32,7 +32,8 @@
     ORDERS: 'vitrine_orders',
     SESSION: 'vitrine_session',
     ORDER_SEQUENCE: 'vitrine_order_seq',
-    CART_PREFIX: 'vitrine_cart_'
+    CART_PREFIX: 'vitrine_cart_',
+    SITE_CONTENT: 'vitrine_site_content'
   };
 
   // Credenciais fixas do administrador (login de teste pedido no briefing).
@@ -195,6 +196,112 @@
   }
 
   seedProductsIfEmpty();
+
+  // --------------------------------------------------------------------------
+  // Conteúdo personalizável do site (banners, textos, quem somos, destaque de
+  // produto, FAQ e rodapé) — tudo o que o admin edita na aba "Personalizar".
+  // --------------------------------------------------------------------------
+  const SITE_CONTENT_DEFAULTS = {
+    theme: {
+      bg: '#150A10',
+      surface: '#211019',
+      primary: '#FF3D82',
+      primaryDark: '#C81760',
+      accent: '#FF3B4E',
+      accentDark: '#C4172A',
+      text: '#F5EBEF',
+      textMuted: '#B49AA8',
+      dark: '#0B0509'
+    },
+    hero: {
+      eyebrow: 'Bem-vindo(a) à Brincar de Desejo',
+      title: 'Desejo, prazer e sedução\nem um só lugar.',
+      subtitle:
+        'Produtos selecionados com cuidado, entrega discreta e atendimento sem julgamentos. ' +
+        'Veja o catálogo à vontade — o login só é pedido na hora de fechar o pedido.',
+      ctaText: 'Ver produtos'
+    },
+    carousel: [
+      { image: 'img/promo-dessensibilizante.jpg', alt: 'Dessensibilizante — conforto é prioridade para iniciantes ou amadores' },
+      { image: 'img/promo-bdsm.jpg', alt: 'BDSM — fetiches escondidos' },
+      { image: 'img/promo-acessorios.jpg', alt: 'Acessórios — fetiches escondidos, quanto mais enfeite melhor' },
+      { image: 'img/promo-desconto.jpg', alt: '10% de desconto na primeira compra, cupom 10DE10' }
+    ],
+    flashSale: {
+      tag: 'Oferta Relâmpago',
+      title: 'Aproveite antes que acabe!',
+      description: 'Selecionamos os itens mais desejados com condições especiais por tempo limitado.'
+    },
+    about: {
+      image: 'img/quem-somos.jpg',
+      eyebrow: 'Quem somos',
+      title: 'Prazer, autoconhecimento e liberdade — sem tabus.',
+      paragraph1:
+        'A Brincar de Desejo nasceu para tornar o universo da sexualidade mais leve, acessível e livre ' +
+        'de julgamentos. Selecionamos cada produto com cuidado, pensando em conforto, qualidade e ' +
+        'segurança para todos os corpos e desejos.',
+      paragraph2:
+        'Da escolha à entrega, prezamos pela sua privacidade: embalagens sem identificação, atendimento ' +
+        'humano e discrição do primeiro clique até a porta de casa.',
+      bullets: ['Produtos testados e aprovados', 'Atendimento humano e sem julgamentos', 'Compromisso com a sua privacidade']
+    },
+    spotlight: {
+      image: 'img/promo-dessensibilizante.jpg',
+      eyebrow: 'Mais vendido da semana',
+      title: 'Dessensibilizante — conforto é prioridade',
+      text:
+        'Pensado para iniciantes ou amadores, prolonga o prazer com uma fórmula suave que não tira a ' +
+        'sensibilidade. Aplicação simples e absorção rápida, para uma experiência mais confortável a dois.',
+      buttonText: 'Ver produtos relacionados'
+    },
+    faq: [
+      { q: 'Minha compra é realmente discreta?', a: 'Sim. Todo pedido é enviado em embalagem neutra, sem qualquer identificação da loja ou do conteúdo, tanto na caixa quanto na nota fiscal e no nome do remetente.' },
+      { q: 'Preciso criar conta para ver os produtos?', a: 'Não. Você pode navegar por todo o catálogo, buscar e filtrar produtos livremente sem login. A conta só é pedida na hora de finalizar o pedido.' },
+      { q: 'Quais formas de pagamento vocês aceitam?', a: 'Trabalhamos com PIX via QR Code, com aprovação em poucos minutos após o pagamento.' },
+      { q: 'Em quanto tempo meu pedido chega?', a: 'Após a aprovação do pagamento, o pedido é preparado e enviado rapidamente. Você acompanha cada etapa em tempo real na sua área do cliente.' },
+      { q: 'Posso trocar ou devolver um produto?', a: 'Sim, seguindo nossa política de trocas e devoluções. Entre em contato com a Central de Atendimento informando o número do seu pedido.' },
+      { q: 'Meus dados estão seguros?', a: 'Sim. Seus dados são usados apenas para processar o pedido e nunca são compartilhados. Todo o site utiliza conexão segura.' }
+    ],
+    footer: {
+      about: 'Loja online de produtos eróticos com atendimento humano, embalagem discreta e entrega para todo o Brasil.',
+      phone: '(11) 4810-6810',
+      email: 'sac@brincardedesejo.com.br',
+      hours1: 'Seg. a Sex. das 8h às 18h',
+      hours2: 'Sábados das 8h às 12h'
+    }
+  };
+
+  function readSiteContent() {
+    const stored = readJSON(STORAGE_KEYS.SITE_CONTENT, null);
+    if (!stored) return JSON.parse(JSON.stringify(SITE_CONTENT_DEFAULTS));
+    // Mescla com os padrões para tolerar versões salvas antes de novos campos existirem.
+    return {
+      theme: Object.assign({}, SITE_CONTENT_DEFAULTS.theme, stored.theme),
+      hero: Object.assign({}, SITE_CONTENT_DEFAULTS.hero, stored.hero),
+      carousel: Array.isArray(stored.carousel) && stored.carousel.length ? stored.carousel : SITE_CONTENT_DEFAULTS.carousel,
+      flashSale: Object.assign({}, SITE_CONTENT_DEFAULTS.flashSale, stored.flashSale),
+      about: Object.assign({}, SITE_CONTENT_DEFAULTS.about, stored.about),
+      spotlight: Object.assign({}, SITE_CONTENT_DEFAULTS.spotlight, stored.spotlight),
+      faq: Array.isArray(stored.faq) && stored.faq.length ? stored.faq : SITE_CONTENT_DEFAULTS.faq,
+      footer: Object.assign({}, SITE_CONTENT_DEFAULTS.footer, stored.footer)
+    };
+  }
+
+  const SiteContentRepository = {
+    get() {
+      return resolveAsync(readSiteContent());
+    },
+    update(partial) {
+      const current = readSiteContent();
+      const merged = Object.assign({}, current, partial);
+      writeJSON(STORAGE_KEYS.SITE_CONTENT, merged);
+      return resolveAsync(merged);
+    },
+    resetDefaults() {
+      writeJSON(STORAGE_KEYS.SITE_CONTENT, SITE_CONTENT_DEFAULTS);
+      return resolveAsync(JSON.parse(JSON.stringify(SITE_CONTENT_DEFAULTS)));
+    }
+  };
 
   // ============================================================================
   // REPOSITÓRIO: Autenticação / Usuários
@@ -489,6 +596,7 @@
     Cart: CartRepository,
     Orders: OrderRepository,
     Customers: CustomerRepository,
+    SiteContent: SiteContentRepository,
     KEYS: STORAGE_KEYS
   };
 })(window);

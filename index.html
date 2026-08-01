@@ -224,37 +224,18 @@
   <div class="store-hero-banner">
     <div class="store-hero-banner__decor" aria-hidden="true"></div>
     <div class="store-hero-banner__inner">
-      <span class="store-hero-banner__eyebrow">Bem-vindo(a) à Brincar de Desejo</span>
-      <h1>Desejo, prazer e sedução<br>em um só lugar.</h1>
-      <p>Produtos selecionados com cuidado, entrega discreta e atendimento sem julgamentos. Veja o catálogo à vontade — o login só é pedido na hora de fechar o pedido.</p>
+      <span class="store-hero-banner__eyebrow" id="hero-eyebrow">Bem-vindo(a) à Brincar de Desejo</span>
+      <h1 id="hero-title">Desejo, prazer e sedução<br>em um só lugar.</h1>
+      <p id="hero-subtitle">Produtos selecionados com cuidado, entrega discreta e atendimento sem julgamentos. Veja o catálogo à vontade — o login só é pedido na hora de fechar o pedido.</p>
       <a href="#product-grid-anchor" class="btn btn--accent btn--lg">
-        <i class="fa-solid fa-fire"></i> Ver produtos
+        <i class="fa-solid fa-fire"></i> <span id="hero-cta-text">Ver produtos</span>
       </a>
     </div>
   </div>
 
-  <!-- Carrossel de promoções (artes reais da marca) -->
+  <!-- Carrossel de promoções (conteúdo carregado dinamicamente via js/siteContent.js) -->
   <div class="promo-carousel-wrap">
-    <div class="promo-carousel" id="promo-carousel">
-      <div class="promo-carousel__slide is-active">
-        <img src="img/promo-dessensibilizante.jpg" alt="Dessensibilizante — conforto é prioridade para iniciantes ou amadores">
-      </div>
-      <div class="promo-carousel__slide">
-        <img src="img/promo-bdsm.jpg" alt="BDSM — fetiches escondidos">
-      </div>
-      <div class="promo-carousel__slide">
-        <img src="img/promo-acessorios.jpg" alt="Acessórios — fetiches escondidos, quanto mais enfeite melhor">
-      </div>
-      <div class="promo-carousel__slide">
-        <img src="img/promo-desconto.jpg" alt="10% de desconto na primeira compra, cupom 10DE10">
-      </div>
-      <div class="promo-carousel__dots">
-        <button class="is-active" data-slide="0" aria-label="Slide 1"></button>
-        <button data-slide="1" aria-label="Slide 2"></button>
-        <button data-slide="2" aria-label="Slide 3"></button>
-        <button data-slide="3" aria-label="Slide 4"></button>
-      </div>
-    </div>
+    <div class="promo-carousel" id="promo-carousel"></div>
   </div>
 
   <div class="page-container">
@@ -273,6 +254,19 @@
       <p>Os produtos em destaque, favoritos entre os nossos clientes.</p>
     </div>
     <div id="featured-products-grid" class="featured-grid"></div>
+
+    <!-- Destaque de produto (foto + texto) -->
+    <div class="product-spotlight">
+      <div class="product-spotlight__image">
+        <img id="spotlight-image" src="img/promo-dessensibilizante.jpg" alt="Dessensibilizante Cliv Intt — conforto é prioridade">
+      </div>
+      <div class="product-spotlight__content">
+        <span class="section-eyebrow" id="spotlight-eyebrow">Mais vendido da semana</span>
+        <h2 id="spotlight-title">Dessensibilizante — conforto é prioridade</h2>
+        <p id="spotlight-text">Pensado para iniciantes ou amadores, prolonga o prazer com uma fórmula suave que não tira a sensibilidade. Aplicação simples e absorção rápida, para uma experiência mais confortável a dois.</p>
+        <a href="#product-grid-anchor" class="btn btn--primary"><i class="fa-solid fa-cart-plus"></i> <span id="spotlight-button-text">Ver produtos relacionados</span></a>
+      </div>
+    </div>
 
     <!-- Como comprar -->
     <div class="section-heading section-heading--center">
@@ -306,43 +300,12 @@
       </div>
     </div>
 
-    <!-- Quem somos -->
-    <div class="about-section">
-      <div class="about-section__image">
-        <img src="img/quem-somos.jpg" alt="Brincar de Desejo — brinque com responsabilidade e segurança">
-      </div>
-      <div class="about-section__content">
-        <span class="section-eyebrow">Quem somos</span>
-        <h2>Prazer, autoconhecimento e liberdade — sem tabus.</h2>
-        <p>A Brincar de Desejo nasceu para tornar o universo da sexualidade mais leve, acessível e livre de julgamentos. Selecionamos cada produto com cuidado, pensando em conforto, qualidade e segurança para todos os corpos e desejos.</p>
-        <p>Da escolha à entrega, prezamos pela sua privacidade: embalagens sem identificação, atendimento humano e discrição do primeiro clique até a porta de casa.</p>
-        <ul class="about-section__list">
-          <li><i class="fa-solid fa-check"></i> Produtos testados e aprovados</li>
-          <li><i class="fa-solid fa-check"></i> Atendimento humano e sem julgamentos</li>
-          <li><i class="fa-solid fa-check"></i> Compromisso com a sua privacidade</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Destaque de produto (foto + texto) -->
-    <div class="product-spotlight">
-      <div class="product-spotlight__image">
-        <img src="img/promo-dessensibilizante.jpg" alt="Dessensibilizante Cliv Intt — conforto é prioridade">
-      </div>
-      <div class="product-spotlight__content">
-        <span class="section-eyebrow">Mais vendido da semana</span>
-        <h2>Dessensibilizante — conforto é prioridade</h2>
-        <p>Pensado para iniciantes ou amadores, prolonga o prazer com uma fórmula suave que não tira a sensibilidade. Aplicação simples e absorção rápida, para uma experiência mais confortável a dois.</p>
-        <a href="#product-grid-anchor" class="btn btn--primary"><i class="fa-solid fa-cart-plus"></i> Ver produtos relacionados</a>
-      </div>
-    </div>
-
     <!-- Oferta relâmpago -->
     <div class="flash-sale-banner">
       <div class="flash-sale-banner__info">
-        <span class="flash-sale-banner__tag"><i class="fa-solid fa-bolt"></i> Oferta Relâmpago</span>
-        <h2>Aproveite antes que acabe!</h2>
-        <p>Selecionamos os itens mais desejados com condições especiais por tempo limitado.</p>
+        <span class="flash-sale-banner__tag"><i class="fa-solid fa-bolt"></i> <span id="flash-sale-tag">Oferta Relâmpago</span></span>
+        <h2 id="flash-sale-title">Aproveite antes que acabe!</h2>
+        <p id="flash-sale-description">Selecionamos os itens mais desejados com condições especiais por tempo limitado.</p>
       </div>
       <div class="flash-sale-banner__timer" id="flash-sale-countdown" aria-label="Tempo restante da oferta">
         <div class="flash-sale-banner__timer-box"><span data-timer="hours">00</span><small>h</small></div>
@@ -394,67 +357,26 @@
       </li>
     </ol>
 
+    <!-- Quem somos -->
+    <div class="about-section">
+      <div class="about-section__image">
+        <img id="about-image" src="img/quem-somos.jpg" alt="Brincar de Desejo — brinque com responsabilidade e segurança">
+      </div>
+      <div class="about-section__content">
+        <span class="section-eyebrow" id="about-eyebrow">Quem somos</span>
+        <h2 id="about-title">Prazer, autoconhecimento e liberdade — sem tabus.</h2>
+        <p id="about-paragraph-1">A Brincar de Desejo nasceu para tornar o universo da sexualidade mais leve, acessível e livre de julgamentos. Selecionamos cada produto com cuidado, pensando em conforto, qualidade e segurança para todos os corpos e desejos.</p>
+        <p id="about-paragraph-2">Da escolha à entrega, prezamos pela sua privacidade: embalagens sem identificação, atendimento humano e discrição do primeiro clique até a porta de casa.</p>
+        <ul class="about-section__list" id="about-bullets"></ul>
+      </div>
+    </div>
+
     <!-- Perguntas frequentes -->
     <div class="section-heading section-heading--center">
       <h2>Perguntas Frequentes</h2>
       <p>Tudo o que você precisa saber antes de comprar.</p>
     </div>
-    <div class="faq" id="faq">
-      <div class="faq__item is-open">
-        <button class="faq__question" type="button">
-          <span>Minha compra é realmente discreta?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Sim. Todo pedido é enviado em embalagem neutra, sem qualquer identificação da loja ou do conteúdo, tanto na caixa quanto na nota fiscal e no nome do remetente.</p>
-        </div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" type="button">
-          <span>Preciso criar conta para ver os produtos?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Não. Você pode navegar por todo o catálogo, buscar e filtrar produtos livremente sem login. A conta só é pedida na hora de finalizar o pedido.</p>
-        </div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" type="button">
-          <span>Quais formas de pagamento vocês aceitam?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Trabalhamos com PIX via QR Code, com aprovação em poucos minutos após o pagamento.</p>
-        </div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" type="button">
-          <span>Em quanto tempo meu pedido chega?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Após a aprovação do pagamento, o pedido é preparado e enviado rapidamente. Você acompanha cada etapa em tempo real na sua área do cliente.</p>
-        </div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" type="button">
-          <span>Posso trocar ou devolver um produto?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Sim, seguindo nossa política de trocas e devoluções. Entre em contato com a Central de Atendimento informando o número do seu pedido.</p>
-        </div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" type="button">
-          <span>Meus dados estão seguros?</span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="faq__answer">
-          <p>Sim. Seus dados são usados apenas para processar o pedido e nunca são compartilhados. Todo o site utiliza conexão segura.</p>
-        </div>
-      </div>
-    </div>
+    <div class="faq" id="faq"></div>
   </div>
 
   <!-- Rodapé institucional -->
@@ -465,7 +387,7 @@
           <span class="brand__mark"><img src="img/brand-icon.jpg" alt="Brincar de Desejo"></span>
           <span class="brand__name">Brincar de Desejo</span>
         </span>
-        <p>Loja online de produtos eróticos com atendimento humano, embalagem discreta e entrega para todo o Brasil.</p>
+        <p id="footer-about">Loja online de produtos eróticos com atendimento humano, embalagem discreta e entrega para todo o Brasil.</p>
         <div class="store-footer__social">
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -487,10 +409,10 @@
       <div class="store-footer__col">
         <h3>Atendimento</h3>
         <ul>
-          <li><i class="fa-solid fa-phone"></i> (11) 4810-6810</li>
-          <li><i class="fa-solid fa-envelope"></i> sac@brincardedesejo.com.br</li>
-          <li>Seg. a Sex. das 8h às 18h</li>
-          <li>Sábados das 8h às 12h</li>
+          <li><i class="fa-solid fa-phone"></i> <span id="footer-phone">(11) 4810-6810</span></li>
+          <li><i class="fa-solid fa-envelope"></i> <span id="footer-email">sac@brincardedesejo.com.br</span></li>
+          <li id="footer-hours-1">Seg. a Sex. das 8h às 18h</li>
+          <li id="footer-hours-2">Sábados das 8h às 12h</li>
         </ul>
       </div>
 
@@ -569,6 +491,9 @@
         </button>
         <button class="admin-nav__item" data-admin-tab="produtos">
           <i class="fa-solid fa-boxes-stacked"></i> Produtos
+        </button>
+        <button class="admin-nav__item" data-admin-tab="personalizar">
+          <i class="fa-solid fa-palette"></i> Personalizar
         </button>
       </nav>
 
@@ -665,6 +590,232 @@
             </table>
           </div>
         </div>
+      </div>
+
+      <!-- ---------- PERSONALIZAR ---------- -->
+      <div class="admin-tab-panel" data-tab-panel="personalizar">
+        <form id="form-site-content">
+          <div class="personalize-header">
+            <p><i class="fa-solid fa-circle-info"></i> Tudo aqui aparece direto na loja assim que você salvar — sem precisar mexer em código.</p>
+            <div class="personalize-header__actions">
+              <button type="button" id="site-content-reset-btn" class="btn btn--outline btn--sm">
+                <i class="fa-solid fa-rotate-left"></i> Restaurar padrão
+              </button>
+              <button type="submit" class="btn btn--primary btn--sm">
+                <i class="fa-solid fa-check"></i> Salvar alterações
+              </button>
+            </div>
+          </div>
+
+          <!-- Tema e cores -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-swatchbook"></i> Tema e Cores</h2></div>
+            <p class="theme-hint">Defina cada cor do site. Fundos com transparência (badges, selos) são calculados automaticamente a partir dessas cores.</p>
+            <div class="theme-grid">
+              <div class="theme-field">
+                <label for="sc-theme-bg">Fundo da página</label>
+                <input id="sc-theme-bg" name="theme-bg" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-surface">Fundo dos cards</label>
+                <input id="sc-theme-surface" name="theme-surface" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-primary">Cor principal</label>
+                <input id="sc-theme-primary" name="theme-primary" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-primary-dark">Cor principal (escura)</label>
+                <input id="sc-theme-primary-dark" name="theme-primary-dark" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-accent">Cor de destaque</label>
+                <input id="sc-theme-accent" name="theme-accent" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-accent-dark">Cor de destaque (escura)</label>
+                <input id="sc-theme-accent-dark" name="theme-accent-dark" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-text">Cor do texto</label>
+                <input id="sc-theme-text" name="theme-text" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-text-muted">Cor do texto secundário</label>
+                <input id="sc-theme-text-muted" name="theme-text-muted" type="color">
+              </div>
+              <div class="theme-field">
+                <label for="sc-theme-dark">Fundo escuro (topo/rodapé)</label>
+                <input id="sc-theme-dark" name="theme-dark" type="color">
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner principal -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-flag"></i> Banner Principal</h2></div>
+            <div class="form-grid">
+              <div class="form-field form-field--span2">
+                <label for="sc-hero-eyebrow">Selo pequeno acima do título</label>
+                <input id="sc-hero-eyebrow" name="hero-eyebrow" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-hero-title">Título (use Enter para quebrar linha)</label>
+                <textarea id="sc-hero-title" name="hero-title" rows="2"></textarea>
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-hero-subtitle">Subtítulo</label>
+                <textarea id="sc-hero-subtitle" name="hero-subtitle" rows="2"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="sc-hero-cta">Texto do botão</label>
+                <input id="sc-hero-cta" name="hero-cta" type="text">
+              </div>
+            </div>
+          </div>
+
+          <!-- Carrossel de banners -->
+          <div class="panel-card">
+            <div class="panel-card__header">
+              <h2><i class="fa-solid fa-images"></i> Carrossel de Banners</h2>
+              <button type="button" id="sc-carousel-add" class="btn btn--outline btn--sm"><i class="fa-solid fa-plus"></i> Adicionar slide</button>
+            </div>
+            <div id="sc-carousel-list" class="repeatable-list"></div>
+          </div>
+
+          <!-- Oferta relâmpago -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-bolt"></i> Oferta Relâmpago</h2></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="sc-flash-tag">Selo</label>
+                <input id="sc-flash-tag" name="flash-tag" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-flash-title">Título</label>
+                <input id="sc-flash-title" name="flash-title" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-flash-description">Descrição</label>
+                <textarea id="sc-flash-description" name="flash-description" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quem somos -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-heart"></i> Quem Somos</h2></div>
+            <div class="form-grid">
+              <div class="form-field form-field--span2">
+                <label>Imagem</label>
+                <div class="image-upload">
+                  <div class="image-upload__preview" id="sc-about-image-preview"><i class="fa-solid fa-image"></i></div>
+                  <div class="image-upload__actions">
+                    <label class="btn btn--outline btn--sm image-upload__btn">
+                      <i class="fa-solid fa-upload"></i> Trocar imagem
+                      <input type="file" id="sc-about-image-input" accept="image/*" class="image-upload__input">
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-about-eyebrow">Selo pequeno</label>
+                <input id="sc-about-eyebrow" name="about-eyebrow" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-about-title">Título</label>
+                <input id="sc-about-title" name="about-title" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-about-p1">Parágrafo 1</label>
+                <textarea id="sc-about-p1" name="about-p1" rows="3"></textarea>
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-about-p2">Parágrafo 2</label>
+                <textarea id="sc-about-p2" name="about-p2" rows="3"></textarea>
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-about-bullets">Lista de destaques (um por linha)</label>
+                <textarea id="sc-about-bullets" name="about-bullets" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Destaque de produto -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-star"></i> Destaque de Produto</h2></div>
+            <div class="form-grid">
+              <div class="form-field form-field--span2">
+                <label>Imagem</label>
+                <div class="image-upload">
+                  <div class="image-upload__preview" id="sc-spotlight-image-preview"><i class="fa-solid fa-image"></i></div>
+                  <div class="image-upload__actions">
+                    <label class="btn btn--outline btn--sm image-upload__btn">
+                      <i class="fa-solid fa-upload"></i> Trocar imagem
+                      <input type="file" id="sc-spotlight-image-input" accept="image/*" class="image-upload__input">
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-spotlight-eyebrow">Selo pequeno</label>
+                <input id="sc-spotlight-eyebrow" name="spotlight-eyebrow" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-spotlight-title">Título</label>
+                <input id="sc-spotlight-title" name="spotlight-title" type="text">
+              </div>
+              <div class="form-field form-field--span2">
+                <label for="sc-spotlight-text">Texto</label>
+                <textarea id="sc-spotlight-text" name="spotlight-text" rows="3"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="sc-spotlight-button">Texto do botão</label>
+                <input id="sc-spotlight-button" name="spotlight-button" type="text">
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="panel-card">
+            <div class="panel-card__header">
+              <h2><i class="fa-solid fa-circle-question"></i> Perguntas Frequentes</h2>
+              <button type="button" id="sc-faq-add" class="btn btn--outline btn--sm"><i class="fa-solid fa-plus"></i> Adicionar pergunta</button>
+            </div>
+            <div id="sc-faq-list" class="repeatable-list"></div>
+          </div>
+
+          <!-- Rodapé -->
+          <div class="panel-card">
+            <div class="panel-card__header"><h2><i class="fa-solid fa-shop"></i> Rodapé</h2></div>
+            <div class="form-grid">
+              <div class="form-field form-field--span2">
+                <label for="sc-footer-about">Texto sobre a loja</label>
+                <textarea id="sc-footer-about" name="footer-about" rows="2"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="sc-footer-phone">Telefone</label>
+                <input id="sc-footer-phone" name="footer-phone" type="text">
+              </div>
+              <div class="form-field">
+                <label for="sc-footer-email">E-mail</label>
+                <input id="sc-footer-email" name="footer-email" type="text">
+              </div>
+              <div class="form-field">
+                <label for="sc-footer-hours1">Horário 1</label>
+                <input id="sc-footer-hours1" name="footer-hours1" type="text">
+              </div>
+              <div class="form-field">
+                <label for="sc-footer-hours2">Horário 2</label>
+                <input id="sc-footer-hours2" name="footer-hours2" type="text">
+              </div>
+            </div>
+          </div>
+
+          <div class="personalize-footer-actions">
+            <button type="submit" class="btn btn--primary"><i class="fa-solid fa-check"></i> Salvar alterações</button>
+          </div>
+        </form>
       </div>
     </main>
   </div>
@@ -803,6 +954,24 @@
             <input id="prod-category" name="category" type="text" placeholder="Ex: Eletrônicos" required>
           </div>
 
+          <div class="form-field form-field--span2">
+            <label>Foto do produto (opcional — se não enviar, usa o ícone/cor abaixo)</label>
+            <div class="image-upload">
+              <div class="image-upload__preview" id="prod-image-preview">
+                <i class="fa-solid fa-image"></i>
+              </div>
+              <div class="image-upload__actions">
+                <label class="btn btn--outline btn--sm image-upload__btn">
+                  <i class="fa-solid fa-upload"></i> Enviar imagem
+                  <input type="file" id="prod-image-input" accept="image/*" class="image-upload__input">
+                </label>
+                <button type="button" id="prod-image-remove" class="btn btn--ghost btn--sm is-hidden">
+                  <i class="fa-solid fa-trash"></i> Remover
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="form-field">
             <label for="prod-icon">Ícone (emoji)</label>
             <input id="prod-icon" name="icon" type="text" placeholder="🛍️" maxlength="4">
@@ -840,6 +1009,7 @@
 <script src="js/dataService.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/siteContent.js"></script>
 <script src="js/products.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/orders.js"></script>
@@ -876,70 +1046,6 @@
   }
   tick();
   setInterval(tick, 1000);
-})();
-</script>
-
-<!-- ============================================================
-     Carrossel da faixa de promoções (puramente decorativo/visual,
-     não interfere em nenhum módulo existente)
-============================================================= -->
-<script>
-(function () {
-  'use strict';
-  const root = document.getElementById('promo-carousel');
-  if (!root) return;
-
-  const slides = Array.from(root.querySelectorAll('.promo-carousel__slide'));
-  const dots = Array.from(root.querySelectorAll('.promo-carousel__dots button'));
-  let index = 0;
-  let handle = null;
-
-  function show(i) {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
-    dots.forEach((d, n) => d.classList.toggle('is-active', n === index));
-  }
-
-  function startAutoplay() {
-    stopAutoplay();
-    handle = setInterval(() => show(index + 1), 4500);
-  }
-
-  function stopAutoplay() {
-    if (handle) clearInterval(handle);
-    handle = null;
-  }
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      show(parseInt(dot.dataset.slide, 10));
-      startAutoplay();
-    });
-  });
-
-  show(0);
-  startAutoplay();
-})();
-</script>
-
-<!-- ============================================================
-     Acordeão do FAQ (puramente de interface, não interfere em
-     nenhum módulo existente)
-============================================================= -->
-<script>
-(function () {
-  'use strict';
-  const faq = document.getElementById('faq');
-  if (!faq) return;
-
-  faq.querySelectorAll('.faq__item').forEach((item) => {
-    const question = item.querySelector('.faq__question');
-    question.addEventListener('click', () => {
-      const isOpen = item.classList.contains('is-open');
-      faq.querySelectorAll('.faq__item').forEach((other) => other.classList.remove('is-open'));
-      if (!isOpen) item.classList.add('is-open');
-    });
-  });
 })();
 </script>
 </body>
