@@ -136,6 +136,23 @@
       });
   }
 
+  function handleCopyPixCode() {
+    if (!currentOrder || !currentOrder.pixPayload) return;
+    const btn = document.getElementById('pix-copy-btn');
+    const restoreLabel = '<i class="fa-solid fa-copy"></i> Copiar código Pix';
+
+    navigator.clipboard
+      .writeText(currentOrder.pixPayload)
+      .then(() => {
+        Utils.showToast('Código Pix copiado! Cole no app do seu banco.', 'success');
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+          setTimeout(() => { btn.innerHTML = restoreLabel; }, 2000);
+        }
+      })
+      .catch(() => Utils.showToast('Não foi possível copiar automaticamente. Selecione o código manualmente.', 'warning'));
+  }
+
   function handlePaymentReported() {
     if (!currentOrder) return;
     const btn = document.getElementById('payment-done-btn');
@@ -248,6 +265,9 @@
 
     const paymentDoneBtn = document.getElementById('payment-done-btn');
     if (paymentDoneBtn) paymentDoneBtn.addEventListener('click', handlePaymentReported);
+
+    const pixCopyBtn = document.getElementById('pix-copy-btn');
+    if (pixCopyBtn) pixCopyBtn.addEventListener('click', handleCopyPixCode);
     // O botão "Voltar" já possui o atributo data-close-modal, tratado
     // globalmente em Utils.setupModalDismiss().
   }

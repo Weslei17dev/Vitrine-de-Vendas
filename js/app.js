@@ -32,19 +32,24 @@
     const guestActions = document.getElementById('header-guest-actions');
     const clientActions = document.getElementById('header-client-actions');
     const navLinks = document.getElementById('header-nav-links');
+    const myOrdersLink = document.getElementById('nav-my-orders');
     const userNameEl = document.getElementById('header-user-name');
     if (!header) return;
 
     if (!state.currentUser) {
+      // Visitante: o catálogo é livre, então o link "Produtos" fica visível;
+      // "Meus Pedidos" exige login e permanece escondido.
       header.classList.remove('is-hidden');
       guestActions.classList.remove('is-hidden');
       clientActions.classList.add('is-hidden');
-      navLinks.classList.add('is-hidden');
+      navLinks.classList.remove('is-hidden');
+      if (myOrdersLink) myOrdersLink.classList.add('is-hidden');
     } else if (state.currentUser.role === 'client') {
       header.classList.remove('is-hidden');
       guestActions.classList.add('is-hidden');
       clientActions.classList.remove('is-hidden');
       navLinks.classList.remove('is-hidden');
+      if (myOrdersLink) myOrdersLink.classList.remove('is-hidden');
       if (userNameEl) userNameEl.textContent = state.currentUser.name.split(' ')[0];
     } else {
       // O administrador usa um layout próprio (sidebar), então escondemos
@@ -65,9 +70,14 @@
   function navigate(requestedView) {
     let view = requestedView;
 
-    // Guardas de acesso: cliente não navega para telas de admin e vice-versa;
-    // visitante não logado não acessa loja/área do cliente.
-    if (view === 'store' || view === 'customer-orders') {
+    // Guardas de acesso:
+    // - a loja (catálogo) é pública: visitante navega livremente, sem login;
+    //   apenas o administrador é redirecionado para o próprio painel.
+    // - a área do cliente (pedidos) e o checkout continuam exigindo login.
+    if (view === 'store') {
+      if (state.currentUser && state.currentUser.role === 'admin') view = 'admin';
+    }
+    if (view === 'customer-orders') {
       if (!state.currentUser) view = 'login';
       else if (state.currentUser.role === 'admin') view = 'admin';
     }
@@ -141,7 +151,10 @@
     wireHeaderNav();
     updateHeaderUI();
 
-    navigate(state.currentUser ? (state.currentUser.role === 'admin' ? 'admin' : 'store') : 'login');
+    // 'store' é o destino padrão para todos: visitante e cliente ficam na
+    // loja; o administrador é automaticamente redirecionado pela guarda de
+    // acesso em navigate() para o painel administrativo.
+    navigate('store');
   }
 
   global.App = { state, navigate, setCurrentUser };

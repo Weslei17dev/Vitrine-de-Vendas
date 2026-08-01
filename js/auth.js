@@ -59,7 +59,7 @@
         form.reset();
         Utils.showToast(`Bem-vindo(a), ${user.name}!`, 'success');
         if (user.role === 'admin') {
-          global.App.navigate('admin-dashboard');
+          global.App.navigate('admin');
         } else {
           global.App.navigate('store');
         }

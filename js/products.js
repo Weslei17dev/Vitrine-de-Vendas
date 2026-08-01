@@ -65,6 +65,49 @@
       </article>`;
   }
 
+  // --------------------------------------------------------------------------
+  // Faixa "Produtos em Destaque" (reaproveita os mesmos dados do catálogo)
+  // --------------------------------------------------------------------------
+  function featuredCardHtml(product) {
+    return `
+      <article class="featured-card" data-id="${product.id}">
+        <span class="featured-card__badge"><i class="fa-solid fa-fire"></i> Mais Vendido</span>
+        <div class="featured-card__image" style="background:${product.color}22;">
+          <span style="font-size:2.4rem">${product.icon || '🛍️'}</span>
+        </div>
+        <div class="featured-card__body">
+          <span class="featured-card__category">${Utils.escapeHtml(product.category)}</span>
+          <h3>${Utils.escapeHtml(product.name)}</h3>
+          <div class="featured-card__footer">
+            <span class="featured-card__price">${Utils.formatCurrency(product.price)}</span>
+            <button class="btn btn--primary btn--sm" data-action="add-to-cart" data-id="${product.id}">
+              <i class="fa-solid fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderFeatured() {
+    const grid = document.getElementById('featured-products-grid');
+    if (!grid) return;
+    const list = state.all.filter((p) => p.active !== false).slice(0, 4);
+    if (!list.length) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = list.map(featuredCardHtml).join('');
+  }
+
+  function wireFeaturedClicks() {
+    const grid = document.getElementById('featured-products-grid');
+    if (!grid) return;
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action="add-to-cart"]');
+      if (btn) handleAddToCart(btn.dataset.id);
+    });
+  }
+
   function renderGrid() {
     const grid = document.getElementById('product-grid');
     if (!grid) return;
@@ -122,6 +165,7 @@
       state.all = products;
       renderCategoryFilters();
       renderGrid();
+      renderFeatured();
       return products;
     });
   }
@@ -129,6 +173,7 @@
   function init() {
     wireSearch();
     wireGridClicks();
+    wireFeaturedClicks();
     loadAndRender();
   }
 

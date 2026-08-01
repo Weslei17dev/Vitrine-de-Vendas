@@ -86,90 +86,101 @@
     const seed = [
       {
         id: generateId('prod'),
-        name: 'Fone Bluetooth AirSound Pro',
-        description: 'Fone sem fio com cancelamento de ruído e 30h de bateria.',
-        price: 249.9,
-        category: 'Eletrônicos',
-        icon: '🎧',
-        color: '#2A3B8F',
-        stock: 24,
+        name: 'Conjunto Renda Sedução',
+        description: 'Lingerie em renda delicada com detalhes em fita de cetim.',
+        price: 129.9,
+        category: 'Lingerie',
+        icon: '🎀',
+        color: '#C2185B',
+        stock: 34,
         active: true
       },
       {
         id: generateId('prod'),
-        name: 'Smartwatch Vertix S2',
-        description: 'Relógio inteligente com monitor cardíaco e GPS integrado.',
-        price: 599.0,
-        category: 'Eletrônicos',
-        icon: '⌚',
-        color: '#1F2B6B',
-        stock: 15,
+        name: 'Camisola Noite de Seda',
+        description: 'Toque macio, caimento leve e alças ajustáveis.',
+        price: 159.9,
+        category: 'Linha Noite',
+        icon: '🌙',
+        color: '#8E1245',
+        stock: 20,
         active: true
       },
       {
         id: generateId('prod'),
-        name: 'Mochila Urban Tech',
-        description: 'Mochila resistente à água com compartimento para notebook.',
-        price: 189.9,
-        category: 'Acessórios',
-        icon: '🎒',
-        color: '#FF8A3D',
+        name: 'Óleo de Massagem Aromático',
+        description: 'Fórmula hidratante com fragrância suave, ideal para casais.',
+        price: 49.9,
+        category: 'Cosméticos',
+        icon: '🌸',
+        color: '#FF6F91',
+        stock: 55,
+        active: true
+      },
+      {
+        id: generateId('prod'),
+        name: 'Vela de Massagem Relaxante',
+        description: 'Derrete em óleo morno para uma massagem sensorial.',
+        price: 59.9,
+        category: 'Linha Noite',
+        icon: '🕯️',
+        color: '#D4A537',
+        stock: 26,
+        active: true
+      },
+      {
+        id: generateId('prod'),
+        name: 'Kit Higiene Íntima Premium',
+        description: 'Sabonete líquido suave e loção hidratante pós-uso.',
+        price: 69.9,
+        category: 'Higiene',
+        icon: '🧴',
+        color: '#17915F',
         stock: 40,
         active: true
       },
       {
         id: generateId('prod'),
-        name: 'Camiseta Essential Fit',
-        description: '100% algodão premium, corte moderno, várias cores.',
-        price: 79.9,
-        category: 'Roupas',
-        icon: '👕',
-        color: '#1FA97D',
-        stock: 60,
-        active: true
-      },
-      {
-        id: generateId('prod'),
-        name: 'Tênis Runner Flex',
-        description: 'Leve, respirável e ideal para o dia a dia ou corrida leve.',
-        price: 329.9,
-        category: 'Calçados',
-        icon: '👟',
-        color: '#E14B4B',
+        name: 'Fantasia Enfermeira Sedutora',
+        description: 'Look completo com acabamento em renda, tamanho único.',
+        price: 139.9,
+        category: 'Fantasias',
+        icon: '💋',
+        color: '#D1435B',
         stock: 18,
         active: true
       },
       {
         id: generateId('prod'),
-        name: 'Cafeteira Elétrica Aroma',
-        description: 'Prepara até 12 xícaras, desligamento automático.',
-        price: 219.9,
-        category: 'Casa',
-        icon: '☕',
-        color: '#8A4B2A',
-        stock: 22,
+        name: 'Perfume Corporal Afrodisíaco',
+        description: 'Fragrância envolvente de longa duração.',
+        price: 89.9,
+        category: 'Cosméticos',
+        icon: '🌺',
+        color: '#E64F72',
+        stock: 30,
         active: true
       },
       {
         id: generateId('prod'),
-        name: 'Luminária LED de Mesa',
-        description: 'Três temperaturas de luz e controle touch de intensidade.',
-        price: 99.9,
-        category: 'Casa',
-        icon: '💡',
-        color: '#E8A400',
-        stock: 35,
-        active: true
-      },
-      {
-        id: generateId('prod'),
-        name: 'Óculos de Sol Horizon',
-        description: 'Proteção UV400 com armação leve em acetato.',
-        price: 149.9,
+        name: 'Venda de Cetim para Casais',
+        description: 'Tecido macio que bloqueia totalmente a visão, para brincadeiras a dois.',
+        price: 34.9,
         category: 'Acessórios',
-        icon: '🕶️',
-        color: '#2A3B8F',
-        stock: 28,
+        icon: '🎭',
+        color: '#241220',
+        stock: 45,
+        active: true
+      },
+      {
+        id: generateId('prod'),
+        name: 'Body Rendado Duas Peças',
+        description: 'Modelagem que valoriza as curvas, com fechamento em gancho.',
+        price: 119.9,
+        category: 'Lingerie',
+        icon: '💕',
+        color: '#C2185B',
+        stock: 22,
         active: true
       }
     ];
@@ -352,16 +363,19 @@
 
     /**
      * Cria um novo pedido a partir do carrinho do cliente.
-     * TODO INTEGRAÇÃO: trocar por POST /api/orders e, futuramente, gerar o
-     * payload PIX via API do banco/PSP (hoje é um código estático simulado).
+     * TODO INTEGRAÇÃO: trocar por POST /api/orders quando houver backend.
+     * O código Pix já é real (ver js/pixConfig.js e js/pixPayload.js) — só a
+     * confirmação de pagamento continua manual (feita pelo admin), já que
+     * confirmação automática exige um servidor recebendo o webhook do banco.
      */
     create({ userId, customerName, items, total }) {
       const orders = readJSON(STORAGE_KEYS.ORDERS, []);
       const now = new Date();
+      const orderNumber = nextOrderNumber();
 
       const order = {
         id: generateId('order'),
-        number: nextOrderNumber(),
+        number: orderNumber,
         userId,
         customerName,
         items, // [{ productId, name, price, qty }]
@@ -370,8 +384,15 @@
         time: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
         createdAt: now.toISOString(),
         status: 'Aguardando Pagamento',
-        // Código PIX simulado (copia-e-cola fictício) só para fins de demonstração visual.
-        pixPayload: `00020126580014BR.GOV.BCB.PIX0136${generateId('pix')}5204000053039865406${total.toFixed(2)}5802BR5913VITRINE STORE6009SAO PAULO62070503***6304ABCD`,
+        // Código Pix real (copia-e-cola), gerado com a chave configurada em
+        // js/pixConfig.js. O valor e o identificador (txid) mudam a cada pedido.
+        pixPayload: global.PixPayload.build({
+          chave: global.PixConfig.chave,
+          nome: global.PixConfig.nomeBeneficiario,
+          cidade: global.PixConfig.cidadeBeneficiario,
+          valor: total,
+          txid: `PEDIDO${orderNumber}`
+        }),
         statusHistory: [{ status: 'Aguardando Pagamento', at: now.toISOString() }],
         seenByAdmin: false // usado para destacar/notificar pedidos novos no painel
       };
